@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半撇电脑体检报告</title>
+<style>
+:root{
+  --bg:#f7f8fa;--panel:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;
+  --green:#16a34a;--green-bg:#edfdf3;--yellow:#d97706;--yellow-bg:#fff8e8;
+  --red:#dc2626;--red-bg:#fff1f1;--blue:#2563eb;--blue-bg:#eef4ff;--shadow:0 1px 2px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.65;padding:28px 18px 56px}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+h1{font-size:28px;line-height:1.2;margin:0;font-weight:750}
+.meta{font-size:13px;color:var(--muted);text-align:right}
+.panel,.item,table{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.panel{padding:20px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{padding:12px;border-radius:8px;background:#fafafa;border:1px solid #eceff3}
+.k{font-size:12px;color:var(--muted)}
+.v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:15px;border-radius:999px;overflow:hidden;background:#e5e7eb;display:flex;margin:16px 0 8px}
+.bar i{height:100%;display:block}.seg-green{background:var(--green)}.seg-yellow{background:var(--yellow)}.seg-red{background:var(--red)}.seg-blue{background:var(--blue)}
+.bar i+i{border-left:1.5px solid #fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:5px 11px;font-size:13px;font-weight:650}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--blue)}.dot.green{background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.red{background:var(--red)}.dot.blue{background:var(--blue)}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 20px;border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font-size:13px}.sys span{color:var(--muted)}
+.sec{margin:22px 0}.sec h2{font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:8px}.count{font-size:13px;color:var(--muted);font-weight:500}.sec-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.summary p{margin:0 0 8px}.summary ul{margin:0;padding-left:22px}.summary li{margin:3px 0}
+.table-scroll{overflow-x:auto;border-radius:8px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;border:0;box-shadow:none;min-width:760px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px;text-align:left;vertical-align:top}th{background:#fafafa;color:var(--muted);font-weight:650;white-space:nowrap}tr:last-child td{border-bottom:0}.size{font-weight:750;white-space:nowrap}.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);font-size:12px;word-break:break-all}
+.item{margin-bottom:10px;overflow:hidden;border-left:4px solid var(--line)}.item.green{border-left-color:var(--green)}.item.yellow{border-left-color:var(--yellow)}.item.red{border-left-color:var(--red)}.item.cleaned{opacity:.7}.item.cleaned .item-name{text-decoration:line-through;color:var(--muted)}
+.item-head{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}.item-head:hover{background:#fbfbfc}.item-name{font-weight:700;flex:1}.item-size{font-weight:750;color:var(--blue);white-space:nowrap}.badge{font-size:12px;color:var(--green);font-weight:700}.chev{color:var(--muted);font-size:12px;transition:transform .16s}.item.open .chev{transform:rotate(90deg)}
+.item-body{display:none;padding:0 16px 16px}.item.open .item-body{display:block}.item-path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:8px 10px;word-break:break-all;margin-bottom:12px}
+.field{margin:10px 0}.label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}.tag{display:inline-block;background:var(--blue-bg);color:var(--blue);border-radius:6px;font-size:12px;padding:2px 8px;margin:2px 4px 2px 0}.risk{background:var(--red-bg);color:var(--red);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}
+.cmd{background:#20242c;color:#f3f4f6;border-radius:8px;padding:12px;margin:6px 0;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;position:relative}.copy{position:absolute;top:7px;right:7px;border:0;border-radius:6px;background:#3b414d;color:#fff;padding:3px 9px;cursor:pointer}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}.btn{border:0;border-radius:8px;padding:7px 13px;font-weight:700;cursor:pointer}.btn.trash{background:var(--blue-bg);color:var(--blue)}.btn.open{background:#f1f2f4;color:var(--ink)}.btn:disabled{opacity:.45;cursor:default}.status{font-size:13px}.ok{color:var(--green);font-weight:700}.err{color:var(--red)}
+.note{font-size:12px;color:var(--muted);margin-top:7px}.denied{border:1px solid #f1c27d;background:var(--yellow-bg);border-radius:8px;padding:12px 14px;font-size:13px}.other-disks{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.odisk{display:flex;align-items:center;gap:10px;font-size:13px;margin:5px 0}.odisk-name{width:54px;font-weight:700}.obar{height:9px;flex:1;background:#e5e7eb;border-radius:999px;overflow:hidden}.obar i{display:block;height:100%;background:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px}
+@media(max-width:720px){body{padding:18px 12px 44px}header{display:block}.meta{text-align:left;margin-top:6px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.item-head{align-items:flex-start}.item-size{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>半撇电脑体检报告</h1>
+      <div class="meta" id="meta-left"></div>
+    </div>
+    <div class="meta" id="meta-right"></div>
+  </header>
+  <div id="app"></div>
+  <footer>半撇电脑体检 · 只读扫描 · 清理操作只移到废纸篓/回收站</footer>
+</div>
+<script>
+const DATA=__REPORT_DATA__;
+const ACTION=__ACTION_CONFIG__;
+const isWin=/windows/i.test((DATA.system&&DATA.system.os)||'');
+const FM=isWin?'资源管理器':'访达';
+const TRASH=isWin?'回收站':'废纸篓';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const fromB64=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+function parseGB(s){const m=String(s||'').match(/([\d.]+)\s*(TB|GB|MB|KB)?/i);if(!m)return 0;let v=parseFloat(m[1]);const u=(m[2]||'GB').toUpperCase();if(u==='TB')v*=1024;if(u==='MB')v/=1024;if(u==='KB')v/=1024/1024;return v}
+function sizeClean(s){return String(s||'').replace(/[（(]\s*估算[^）)]*[）)]/g,'').trim()}
+function renderSystem(s,summary){
+  document.getElementById('meta-left').textContent=`生成于 ${DATA.generated_at||''} · 扫描耗时 ${DATA.scan_seconds||'?'}s`;
+  document.getElementById('meta-right').textContent=`${esc(s.os||'')} · ${esc(s.disk_name||'系统盘')}`;
+  const total=parseGB(s.disk_total)||1, used=parseGB(s.disk_used), ts=(summary&&summary.tier_stats)||{};
+  const g=parseGB(ts.green), y=parseGB(ts.yellow), r=parseGB(ts.red), other=Math.max(0,used-g-y-r);
+  const seg=(v,cls,label)=>v>0?`<i class="${cls}" style="width:${(v/total*100).toFixed(2)}%" title="${label} ${v.toFixed(1)} GB"></i>`:'';
+  const bar=seg(g,'seg-green','可安全处理')+seg(y,'seg-yellow','需要判断')+seg(r,'seg-red','谨慎卸载')+seg(other,'seg-blue','系统及其他');
+  const disks=(s.disks||[]).filter(d=>d.name!==s.disk_name);
+  return `<div class="panel">
+    <div class="stats">
+      <div class="stat"><div class="k">总容量</div><div class="v">${esc(s.disk_total)}</div></div>
+      <div class="stat"><div class="k">已用</div><div class="v">${esc(s.disk_used)}</div></div>
+      <div class="stat"><div class="k">可用</div><div class="v">${esc(s.disk_free)}</div></div>
+      <div class="stat"><div class="k">系统可清除</div><div class="v">${esc(s.purgeable||'-')}</div></div>
+    </div>
+    <div class="bar">${bar}</div>
+    <div class="pills">
+      <span class="pill"><span class="dot green"></span>绿灯 <b>${esc(ts.green||'-')}</b></span>
+      <span class="pill"><span class="dot yellow"></span>黄灯 <b>${esc(ts.yellow||'-')}</b></span>
+      <span class="pill"><span class="dot red"></span>红灯 <b>${esc(ts.red||'-')}</b></span>
+      <span class="pill"><span class="dot blue"></span>系统及其他 <b>约 ${other.toFixed(1)} GB</b></span>
+    </div>
+    ${disks.length?`<div class="other-disks">${disks.map(d=>{const u=parseGB(d.used),t=parseGB(d.total)||1;return `<div class="odisk"><span class="odisk-name">${esc(d.name)}</span><div class="obar"><i style="width:${Math.min(100,u/t*100).toFixed(1)}%"></i></div><span>${esc(d.used)} / ${esc(d.total)}</span></div>`}).join('')}</div>`:''}
+    <div class="sys">
+      <div><span>架构 </span>${esc(s.arch)}</div><div><span>文件系统 </span>${esc(s.filesystem)}</div>
+      <div><span>用户 </span>${esc(s.user)}</div><div><span>主目录 </span>${esc(s.home)}</div>
+    </div>
+  </div>`
+}
+function renderTop5(rows){if(!rows||!rows.length)return'';return `<div class="sec"><h2>占用排行 Top 5</h2><div class="table-scroll"><table><thead><tr><th>#</th><th>级别</th><th>大小</th><th>类型</th><th>项目</th><th>路径</th><th>说明</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.rank)}</td><td><span class="dot ${esc(r.tier)}"></span></td><td class="size">${esc(sizeClean(r.size))}</td><td>${esc(r.type)}</td><td><b>${esc(r.name)}</b></td><td class="path">${esc(r.path)}</td><td>${esc(r.note)}</td></tr>`).join('')}</tbody></table></div></div>`}
+function cmdBlock(c){return `<div class="cmd"><button class="copy" data-cmd="${btoa(unescape(encodeURIComponent(c.cmd||'')))}">复制</button>${esc(c.cmd||'')}</div>`}
+function card(tier,name,size,path,body){return `<div class="item ${tier}"><div class="item-head" onclick="this.parentNode.classList.toggle('open')"><span class="dot ${tier}"></span><span class="item-name">${esc(name)}</span><span class="badge"></span>${size?`<span class="item-size">${esc(sizeClean(size))}</span>`:''}<span class="chev">▶</span></div><div class="item-body"><div class="item-path">${esc(path)}</div>${body}</div></div>`}
+function section(title,items,body,actions=''){if(!items||!items.length)return'';return `<div class="sec"><h2>${title} <span class="count">${items.length} 项</span>${actions}</h2>${body}</div>`}
+function batchActions(items){if(!ACTION||!items.some(i=>i.trash_paths&&i.trash_paths.length))return'';return `<span class="sec-actions"><button class="btn trash" onclick="doBatch(this)">全部移到${TRASH}</button><span class="status"></span></span>`}
+function renderGreen(items){return section('🟢 可安全处理',items,(items||[]).map(it=>{const procs=(it.kill_processes||[]).length?it.kill_processes.map(p=>`<span class="tag">${esc(p)}</span>`).join(''):'<span class="note">通常无需关闭；如相关 App 正在运行，先退出更稳妥。</span>';const cmds=(it.commands||[]).map(cmdBlock).join('');return card('green',it.name,it.size_estimate,it.path,`<div class="field"><div class="label">处理前</div>${procs}</div><div class="field"><div class="label">说明</div>${cmds}</div>${trashBlock(it)}`)}).join(''),batchActions(items))}
+function trashBlock(it){if(!ACTION||!it.trash_paths||!it.trash_paths.length)return'';return `<div class="field action-wrap" data-paths="${b64(it.trash_paths)}"><div class="label">本地处理</div><div class="actions"><button class="btn trash" onclick="doTrash(this)">移到${TRASH}</button><span class="status"></span></div><div class="note">只移动到${TRASH}，需要清空${TRASH}后才真正释放空间；误移可以恢复。</div></div>`}
+function yellowActions(it){if(!ACTION)return'';const has=it.trash_paths&&it.trash_paths.length;return `<div class="field action-wrap" data-open="${b64([it.path])}" data-paths="${has?b64(it.trash_paths):''}"><div class="label">本地处理</div><div class="actions"><button class="btn open" onclick="doOpen(this)">在${FM}打开</button>${has?`<button class="btn trash" onclick="doTrash(this)">安全部分移到${TRASH}</button>`:''}<span class="status"></span></div><div class="note">黄灯含用户数据，默认只打开位置供你判断。${it.open_note?esc(it.open_note):''}</div></div>`}
+function redActions(it){if(!ACTION||!it.app_paths||!it.app_paths.length)return'';return `<div class="field action-wrap" data-open="${b64(it.app_paths)}"><div class="label">定位</div><div class="actions"><button class="btn open" onclick="doOpen(this)">在${FM}打开</button><span class="status"></span></div><div class="note">红灯不在网页里清理，请走正规卸载或系统设置。</div></div>`}
+function renderYellow(items){return section('🟡 需要你判断',items,(items||[]).map(it=>card('yellow',it.name,it.size,it.path,`<div class="field"><div class="label">内容画像</div>${esc(it.content_profile)}</div><div class="field"><div class="label">为什么要看一眼</div>${esc(it.why_manual)}</div><div class="field"><div class="label">建议路径</div>${esc(it.disposal)}</div><div class="risk">${esc(it.risk)}</div>${yellowActions(it)}`)).join(''))}
+function renderRed(items){return section('🔴 谨慎处理',items,(items||[]).map(it=>card('red',it.name,it.size,it.path,`<div class="field"><div class="label">为什么不建议手删</div>${esc(it.why_keep)}</div><div class="field"><div class="label">释放方式</div>${esc(it.indirect_release)}</div>${it.auto_reclaim?`<div class="field"><div class="label">自动回收</div>${esc(it.auto_reclaim)}</div>`:''}${redActions(it)}`)).join(''))}
+function postAction(wrap,paths,mode){const status=wrap.querySelector('.status');const buttons=wrap.querySelectorAll('.btn');status.textContent='处理中...';status.className='status';buttons.forEach(b=>b.disabled=true);return fetch(ACTION.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:ACTION.token,paths,mode})}).then(r=>r.json()).then(res=>{buttons.forEach(b=>b.disabled=false);return res}).catch(e=>{buttons.forEach(b=>b.disabled=false);return{ok:false,error:'连接失败：'+e}})}
+function doTrash(btn){const wrap=btn.closest('.action-wrap');const paths=fromB64(wrap.dataset.paths||'W10=');if(!paths.length)return;if(!confirm(`确认移动到${TRASH}？\n\n`+paths.join('\n')))return;postAction(wrap,paths,'trash').then(res=>finishAction(wrap,res,`已移到${TRASH}`))}
+function doOpen(btn){const wrap=btn.closest('.action-wrap');const paths=fromB64(wrap.dataset.open||'W10=');postAction(wrap,paths,'open').then(res=>finishAction(wrap,res,`已在${FM}打开`))}
+function doBatch(btn){const sec=btn.closest('.sec');const wraps=[...sec.querySelectorAll('.action-wrap[data-paths]')].filter(w=>w.dataset.paths&&w.dataset.paths!=='W10='&&!w.closest('.item').classList.contains('cleaned'));const paths=wraps.flatMap(w=>fromB64(w.dataset.paths));if(!paths.length)return;if(!confirm(`确认把 ${paths.length} 个路径移动到${TRASH}？`))return;postAction(btn.closest('.sec-actions'),paths,'trash').then(res=>{finishAction(btn.closest('.sec-actions'),res,`已全部移到${TRASH}`);if(res.ok)wraps.forEach(w=>markCleaned(w,`已移${TRASH}`))})}
+function finishAction(wrap,res,msg){const status=wrap.querySelector('.status');if(res.ok){status.textContent='✓ '+msg;status.className='status ok';markCleaned(wrap,msg)}else{status.textContent='✗ '+(res.error||'失败');status.className='status err'}}
+function markCleaned(wrap,msg){const item=wrap.closest('.item');if(!item)return;item.classList.add('cleaned');const badge=item.querySelector('.badge');if(badge)badge.textContent=msg;wrap.querySelectorAll('.btn.trash').forEach(b=>b.remove())}
+function renderSummary(s){if(!s)return'';const list=a=>Array.isArray(a)?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(a||'')}</p>`;return `<div class="sec"><h2>执行建议</h2><div class="panel summary"><p>${esc(s.overview||'')}</p>${list(s.priority)}</div></div>`}
+function renderLongTerm(s){if(!s||!s.long_term)return'';return `<div class="sec"><h2>后续体检方向</h2><div class="panel summary"><ul>${s.long_term.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`}
+function renderDenied(){if(!DATA.denied||!DATA.denied.length)return'';return `<div class="denied"><b>以下路径未完整扫描，可能是权限不足或统计超时：</b><br>${DATA.denied.map(esc).join('<br>')}</div>`}
+const app=document.getElementById('app');
+app.innerHTML=renderSystem(DATA.system||{},DATA.summary||{})+renderTop5(DATA.top5)+renderSummary(DATA.summary)+renderGreen(DATA.green)+renderYellow(DATA.yellow)+renderRed(DATA.red)+renderDenied()+renderLongTerm(DATA.summary);
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;e.stopPropagation();const text=decodeURIComponent(escape(atob(b.dataset.cmd)));navigator.clipboard.writeText(text).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1300)})});
+</script>
+</body>
+</html>
