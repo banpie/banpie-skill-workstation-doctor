@@ -37,6 +37,8 @@ def prepare(args: argparse.Namespace) -> int:
         scan_cmd.append("--quick")
     run(scan_cmd)
     run([sys.executable, os.path.join(HERE, "draft_analysis.py"), args.scan_out, "--out", args.analysis_out])
+    if not args.no_performance:
+        run([sys.executable, os.path.join(HERE, "performance_scan.py"), "--merge-analysis", args.analysis_out])
     print("准备完成：")
     print(f"- scan_json: {args.scan_out}")
     print(f"- analysis_json: {args.analysis_out}")
@@ -64,6 +66,7 @@ def main() -> int:
     p_prepare.add_argument("--deep", action="store_true", help="Scan app data, user folders, and application roots too.")
     p_prepare.add_argument("--limit", type=int, default=40)
     p_prepare.add_argument("--min-mb", type=int, default=50)
+    p_prepare.add_argument("--no-performance", action="store_true", help="Skip CPU/memory/process snapshot.")
     p_prepare.set_defaults(func=prepare)
 
     p_serve = sub.add_parser("serve", help="Open the local interactive report.")

@@ -38,6 +38,14 @@
     "tier_stats": {"green": "约 2.0 GB", "yellow": "约 8.0 GB", "red": "约 5.0 GB"},
     "priority": ["..."],
     "long_term": ["..."]
+  },
+  "performance": {
+    "overview": "发现部分进程 CPU 或内存占用偏高...",
+    "cpu_top": [{"pid": 123, "name": "node", "cpu_percent": 80.0, "rss_mb": 500.0, "level": "green", "can_terminate": true}],
+    "memory_top": [],
+    "agent_processes": [],
+    "terminable_pids": [123],
+    "notes": []
   }
 }
 ```
