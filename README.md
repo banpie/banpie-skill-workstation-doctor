@@ -59,4 +59,4 @@ C 盘满了，帮我清理一下
 
 ## 许可
 
-MIT。第三方许可说明见 skill 内部的 `references/third-party-notice.md`。
+[MITNC-1.0（MIT + No Claude）](LICENSE)。第三方许可说明见 skill 内部的 `references/third-party-notice.md`。
